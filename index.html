@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Erasight Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Plan: navy-ink base, one teal accent for "live pilot" signals, a single-column
+   editorial flow with a card grid for pilots. Light by default, dark via system pref. */
+:root {
+  --bg: #f6f8fa;
+  --surface: #ffffff;
+  --ink: #0f1d2e;
+  --muted: #5b6b7d;
+  --line: #d9e1ea;
+  --accent: #0a7f7a;
+  --accent-ink: #ffffff;
+  --display: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0b1420;
+    --surface: #111f2f;
+    --ink: #e6edf5;
+    --muted: #9aa9bb;
+    --line: #22344a;
+    --accent: #3fd0c9;
+    --accent-ink: #06201f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0b1420;
+  --surface: #111f2f;
+  --ink: #e6edf5;
+  --muted: #9aa9bb;
+  --line: #22344a;
+  --accent: #3fd0c9;
+  --accent-ink: #06201f;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: 16px;
+  line-height: 1.6;
+}
+a { color: inherit; }
+img { max-width: 100%; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+section { padding: 88px 0; border-top: 1px solid var(--line); }
+h1, h2, h3 { text-wrap: balance; line-height: 1.2; margin: 0; }
+h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 700; letter-spacing: -0.02em; }
+h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 600; letter-spacing: -0.01em; }
+h3 { font-size: 1.15rem; font-weight: 600; }
+p { margin: 0 0 1em; max-width: 65ch; }
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  display: block;
+}
+.lead { font-size: 1.15rem; color: var(--muted); }
+.muted { color: var(--muted); }
+.placeholder { font-family: var(--mono); font-size: 0.85em; color: var(--accent); }
+
+/* Nav */
+header.site {
+  position: sticky; top: 0; z-index: 10;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.nav { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 24px; }
+.brand { font-weight: 700; text-decoration: none; letter-spacing: -0.01em; }
+.brand span { color: var(--accent); }
+.nav ul { display: flex; gap: 24px; list-style: none; margin: 0; padding: 0; flex-wrap: wrap; }
+.nav a { text-decoration: none; color: var(--muted); font-size: 0.95rem; }
+.nav a:hover { color: var(--ink); }
+.btn {
+  display: inline-block;
+  padding: 12px 20px;
+  border-radius: 6px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+  text-decoration: none;
+  border: 0;
+  font-family: inherit;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+.btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+
+/* Hero */
+.hero { padding: 104px 0 88px; border-top: 0; }
+.hero .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+.hero-meta {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px; margin-top: 56px;
+}
+.stat {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: 8px; padding: 20px;
+}
+.stat strong { display: block; font-size: 1.8rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.stat span { color: var(--muted); font-size: 0.9rem; }
+
+/* Pilot grid */
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 40px; }
+.card {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: 8px; padding: 24px;
+  display: flex; flex-direction: column; gap: 12px;
+}
+.tag {
+  align-self: flex-start;
+  font-family: var(--mono); font-size: 0.75rem;
+  border: 1px solid var(--line); border-radius: 999px;
+  padding: 2px 10px; color: var(--muted);
+}
+.card p { color: var(--muted); margin: 0; font-size: 0.95rem; }
+.card a.more { margin-top: auto; color: var(--accent); text-decoration: none; font-weight: 600; font-size: 0.95rem; }
+
+/* Steps */
+.steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 40px; counter-reset: step; }
+.step { border-top: 2px solid var(--accent); padding-top: 16px; }
+.step b { font-family: var(--mono); color: var(--accent); font-weight: 500; font-size: 0.85rem; }
+.step h3 { margin: 6px 0 8px; }
+.step p { color: var(--muted); font-size: 0.95rem; margin: 0; }
+
+/* Case study */
+.case { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; margin-top: 40px; align-items: start; }
+.case dl { margin: 0; display: grid; gap: 16px; }
+.case dt { font-family: var(--mono); font-size: 0.8rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.06em; }
+.case dd { margin: 4px 0 0; }
+
+/* About + contact */
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; }
+form { display: grid; gap: 14px; }
+label { display: grid; gap: 6px; font-size: 0.9rem; color: var(--muted); }
+input, select, textarea {
+  font: inherit; color: var(--ink);
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: 6px; padding: 12px 14px; width: 100%;
+}
+textarea { min-height: 120px; resize: vertical; }
+.form-note { font-size: 0.9rem; color: var(--accent); min-height: 1.4em; margin: 0; }
+
+footer { border-top: 1px solid var(--line); padding: 32px 0; color: var(--muted); font-size: 0.9rem; }
+footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+@media (max-width: 900px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .case, .split { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+}
+@media (max-width: 640px) {
+  section { padding: 64px 0; }
+  .grid, .steps, .hero-meta { grid-template-columns: minmax(0, 1fr); }
+  .nav ul { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; } }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="#top">Erasight<span>.</span>Lab</a>
+    <ul>
+      <li><a href="#pilots">Pilots</a></li>
+      <li><a href="#process">How it works</a></li>
+      <li><a href="#case">Case study</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="btn" href="#contact">Start a pilot</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow">Erasight Lab · IT Lab</span>
+      <h1>We build and test digital solutions, before you commit to them.</h1>
+      <p class="lead" style="margin-top:20px">
+        Erasight Lab runs short, low-risk pilot programs for software, data and automation.
+        Each pilot tests one real problem with real users, then tells you clearly whether to scale it.
+      </p>
+      <div class="actions">
+        <a class="btn" href="#contact">Start a pilot</a>
+        <a class="btn ghost" href="#pilots">Browse pilots</a>
+      </div>
+      <div class="hero-meta">
+        <div class="stat"><strong>[00]</strong><span>pilots delivered</span></div>
+        <div class="stat"><strong>[00]</strong><span>partner organizations</span></div>
+        <div class="stat"><strong>[00] weeks</strong><span>typical pilot length</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PILOTS -->
+  <section id="pilots">
+    <div class="wrap">
+      <span class="eyebrow">Our pilots</span>
+      <h2>Solutions we have piloted across different use cases</h2>
+      <p class="lead" style="margin-top:12px">Placeholder list. Replace with your real pilots once you send them.</p>
+      <div class="grid">
+        <article class="card">
+          <span class="tag">Use case: [Operations]</span>
+          <h3>[Pilot name 1]</h3>
+          <p>[One-line description of what the solution does and who it is for.]</p>
+          <a class="more" href="#case">Read the pilot →</a>
+        </article>
+        <article class="card">
+          <span class="tag">Use case: [Data]</span>
+          <h3>[Pilot name 2]</h3>
+          <p>[One-line description of what the solution does and who it is for.]</p>
+          <a class="more" href="#case">Read the pilot →</a>
+        </article>
+        <article class="card">
+          <span class="tag">Use case: [Automation]</span>
+          <h3>[Pilot name 3]</h3>
+          <p>[One-line description of what the solution does and who it is for.]</p>
+          <a class="more" href="#case">Read the pilot →</a>
+        </article>
+        <article class="card">
+          <span class="tag">Use case: [Security]</span>
+          <h3>[Pilot name 4]</h3>
+          <p>[One-line description of what the solution does and who it is for.]</p>
+          <a class="more" href="#case">Read the pilot →</a>
+        </article>
+        <article class="card">
+          <span class="tag">Use case: [Customer]</span>
+          <h3>[Pilot name 5]</h3>
+          <p>[One-line description of what the solution does and who it is for.]</p>
+          <a class="more" href="#case">Read the pilot →</a>
+        </article>
+        <article class="card">
+          <span class="tag">Use case: [Education]</span>
+          <h3>[Pilot name 6]</h3>
+          <p>[One-line description of what the solution does and who it is for.]</p>
+          <a class="more" href="#case">Read the pilot →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process">
+    <div class="wrap">
+      <span class="eyebrow">How a pilot works</span>
+      <h2>From problem to decision in a fixed timeframe</h2>
+      <div class="steps">
+        <div class="step"><b>01</b><h3>Scope</h3><p>We agree on one problem, the success measure, and the pilot length.</p></div>
+        <div class="step"><b>02</b><h3>Build</h3><p>We deliver a working version of the solution, not a slide deck.</p></div>
+        <div class="step"><b>03</b><h3>Test</h3><p>Real users run it on real work, and we measure the result against the agreed measure.</p></div>
+        <div class="step"><b>04</b><h3>Decide</h3><p>You get a clear go, adjust, or stop recommendation, and the handover if you go ahead.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CASE STUDY -->
+  <section id="case">
+    <div class="wrap">
+      <span class="eyebrow">Featured pilot</span>
+      <h2>[Pilot name] — [one-line outcome]</h2>
+      <div class="case">
+        <div>
+          <p>[Two or three sentences describing the problem the partner had, in their terms.]</p>
+          <p>[Two or three sentences describing what the lab built and how it was tested.]</p>
+          <p class="muted">Partner: [Partner name or "Confidential partner"]</p>
+        </div>
+        <dl>
+          <div><dt>Problem</dt><dd>[Short statement of the problem]</dd></div>
+          <div><dt>Approach</dt><dd>[Key technology and method used]</dd></div>
+          <div><dt>Result</dt><dd>[Measured outcome, with a number if you have one]</dd></div>
+          <div><dt>Decision</dt><dd>[Scaled, adjusted, or stopped, and why]</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">About the lab</span>
+        <h2>A small team that tests before it scales</h2>
+        <p class="lead">[Two or three sentences on the lab's mission and who it works with.]</p>
+        <p>[Optional: a sentence on the team's background, certifications, or the technology areas the lab covers.]</p>
+      </div>
+      <div>
+        <span class="eyebrow">Focus areas</span>
+        <ul style="padding-left:18px; margin:0; display:grid; gap:10px; color:var(--muted);">
+          <li>[Focus area 1, e.g. Cloud and infrastructure]</li>
+          <li>[Focus area 2, e.g. Data and analytics]</li>
+          <li>[Focus area 3, e.g. Automation and AI]</li>
+          <li>[Focus area 4, e.g. Cybersecurity]</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">Get in touch</span>
+        <h2>Tell us the problem you want to test</h2>
+        <p class="lead">We reply within [X] working days with a short scoping call proposal.</p>
+        <p class="muted">Email: <span class="placeholder">[contact@erasight.example]</span><br>Phone: <span class="placeholder">[+84 000 000 000]</span></p>
+      </div>
+      <form id="pilot-form">
+        <label>Name<input name="name" required autocomplete="name"></label>
+        <label>Work email<input name="email" type="email" required autocomplete="email"></label>
+        <label>Organization<input name="org" autocomplete="organization"></label>
+        <label>Pilot of interest
+          <select name="pilot">
+            <option>[Pilot name 1]</option>
+            <option>[Pilot name 2]</option>
+            <option>Not sure yet</option>
+          </select>
+        </label>
+        <label>The problem you want to test<textarea name="problem" required></textarea></label>
+        <button class="btn" type="submit">Request a scoping call</button>
+        <p class="form-note" id="form-note" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year"></span> Erasight Lab. All rights reserved.</span>
+    <span>[Address line] · [Company registration]</span>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  // Demo only: this page has nowhere to submit yet. Replace with a real endpoint later.
+  document.getElementById('pilot-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    document.getElementById('form-note').textContent =
+      'Thanks. This draft does not send messages yet; the form will be connected once the lab confirms where requests go.';
+    this.reset();
+  });
+</script>
+</body>
+</html>
