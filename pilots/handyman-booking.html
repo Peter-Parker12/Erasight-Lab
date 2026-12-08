@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Handyman Booking · Erasight Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="../index.html"><img src="../images/logo-horizontal.png" alt="Erasight Lab" style="height:34px;width:auto;display:block"></a>
+    <ul>
+      <li><a href="../index.html#pilots">Pilots</a></li>
+      <li><a href="../index.html#process">How it works</a></li>
+      <li><a href="../index.html#about">About</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+    <a class="btn" href="../index.html#contact">Start a pilot</a>
+  </div>
+</header>
+
+<main>
+
+  <section class="pilot-hero">
+    <div class="wrap">
+      <p class="crumbs"><a href="../index.html">Home</a> / <a href="../index.html#pilots">Pilots</a> / Handyman Booking</p>
+      <span class="eyebrow">In build · Home services</span>
+      <h1>Handyman Booking</h1>
+      <p class="lead">Book a handyman and get things fixed at home. This pilot tests a simple booking flow for small repairs, from request to completed job.</p>
+
+      <dl class="facts">
+        <div class="fact"><dt>Status</dt><dd>In development</dd></div>
+        <div class="fact"><dt>Category</dt><dd>Home services</dd></div>
+        <div class="fact"><dt>Pilot length</dt><dd>[to confirm]</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="eyebrow">The problem</span>
+      <h2>Small repairs take too long to arrange</h2>
+      <p>Getting a leaking tap, a broken door lock, or a fixture mounted usually means calling several people, waiting for replies, and agreeing on a time by message. This pilot tests whether one booking flow can make that quick and clear.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="eyebrow">What the pilot will test</span>
+      <h2>Planned flow</h2>
+      <div class="feature-list">
+        <article class="feature">
+          <h3>Choose a service and time</h3>
+          <p>The customer picks the type of repair, a date and time, and the address where the work is needed.</p>
+        </article>
+        <article class="feature">
+          <h3>Book a handyman</h3>
+          <p>The request goes to available handymen, and the first one to accept is booked.</p>
+        </article>
+        <article class="feature">
+          <h3>Track the job</h3>
+          <p>Both sides see the booking status, from accepted to on the way to completed.</p>
+        </article>
+        <article class="feature">
+          <h3>Confirm and review</h3>
+          <p>Once the job is done, the customer confirms it and leaves a review.</p>
+        </article>
+      </div>
+      <p class="muted" style="margin-top:20px">The flow above is the planned scope. [Confirm final features before publishing.]</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="eyebrow">What we will measure</span>
+      <h2>Success measures</h2>
+      <ul class="checklist">
+        <li>Time from request to confirmed booking</li>
+        <li>Share of requests that are completed without a follow-up call</li>
+        <li>Customer and handyman feedback after each job</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap cta-band">
+      <div>
+        <h2>Interested in the pilot?</h2>
+        <p class="muted" style="margin:6px 0 0">Tell us your area of need and we will add you to the first group of testers.</p>
+      </div>
+      <a class="btn" href="../index.html#contact">Join the pilot</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span style="display:flex;align-items:center;gap:10px"><img src="../images/logo-symbol.png" alt="" aria-hidden="true" style="height:24px;width:auto">© <span id="year"></span> Erasight Lab. All rights reserved.</span>
+    <a href="../index.html" style="color:inherit">Back to all pilots</a>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

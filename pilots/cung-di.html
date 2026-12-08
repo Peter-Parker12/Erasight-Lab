@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cùng Đi · Erasight Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="../index.html"><img src="../images/logo-horizontal.png" alt="Erasight Lab" style="height:34px;width:auto;display:block"></a>
+    <ul>
+      <li><a href="../index.html#pilots">Pilots</a></li>
+      <li><a href="../index.html#process">How it works</a></li>
+      <li><a href="../index.html#about">About</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+    <a class="btn" href="../index.html#contact">Start a pilot</a>
+  </div>
+</header>
+
+<main>
+
+  <section class="pilot-hero">
+    <div class="wrap">
+      <p class="crumbs"><a href="../index.html">Home</a> / <a href="../index.html#pilots">Pilots</a> / Cùng Đi</p>
+      <span class="eyebrow">Live · Companion booking</span>
+      <h1>Cùng Đi</h1>
+      <p class="lead">A companion-booking web app in Vietnamese and English. Customers browse verified members, send booking requests, and chat once a booking is accepted.</p>
+
+      <dl class="facts">
+        <div class="fact"><dt>Status</dt><dd>Live pilot</dd></div>
+        <div class="fact"><dt>Languages</dt><dd>Vietnamese and English</dd></div>
+        <div class="fact"><dt>Platform</dt><dd>Web app</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="eyebrow">The problem</span>
+      <h2>Trusted, safe bookings between customers and verified members</h2>
+      <p>Companion bookings depend on trust. Members need to be real and approved, contact details should stay on the platform until a booking is confirmed, and anyone who feels unsafe needs a fast route to help.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="eyebrow">What the pilot includes</span>
+      <h2>Controls built into each step</h2>
+      <div class="feature-list">
+        <article class="feature">
+          <h3>Verified members</h3>
+          <p>Sign-up with email or phone verification. Members upload an ID and a profile photo, and an admin reviews each submission before the account is approved.</p>
+        </article>
+        <article class="feature">
+          <h3>Booking requests with rules</h3>
+          <p>Customers send a request with an activity, date, start time, hours, and a public meeting place. The system blocks past times, overlapping requests, and bookings with unapproved members.</p>
+        </article>
+        <article class="feature">
+          <h3>Chat that protects contact details</h3>
+          <p>Chat opens only after a booking is accepted. Phone numbers, links, and off-platform keywords are masked.</p>
+        </article>
+        <article class="feature">
+          <h3>SOS alerts</h3>
+          <p>One press records an alert and notifies every admin in the app and by email, with the person's details and a map link. Unresolved alerts are sent again at 5, 10, and 20 minutes.</p>
+        </article>
+        <article class="feature">
+          <h3>Reviews after completed bookings</h3>
+          <p>A booking can only be marked completed after it has started, and that unlocks reviews, so ratings reflect real meetings.</p>
+        </article>
+        <article class="feature">
+          <h3>Consent and account safety</h3>
+          <p>Sign-up records consent to the terms, the privacy policy, and processing of personal data, with version, time, and IP. Password reset uses one-time links and signs out other sessions.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="eyebrow">How it is built</span>
+      <h2>Stack and deployment</h2>
+      <ul class="checklist">
+        <li>Web front end in Next.js</li>
+        <li>API in Fastify with Prisma, and real-time chat through Socket.IO</li>
+        <li>Postgres database, with schema changes managed as migrations</li>
+        <li>Packaged with Docker and deployed on a private server behind a secure tunnel</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="eyebrow">Scope of the pilot</span>
+      <h2>What is not included yet</h2>
+      <ul class="checklist">
+        <li>Payments are not included in this pilot.</li>
+        <li>Prices per service or session are not set in this pilot.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap cta-band">
+      <div>
+        <h2>Want to run a similar pilot?</h2>
+        <p class="muted" style="margin:6px 0 0">Tell us the problem you want to test and we will scope it with you.</p>
+      </div>
+      <a class="btn" href="../index.html#contact">Start a pilot</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span style="display:flex;align-items:center;gap:10px"><img src="../images/logo-symbol.png" alt="" aria-hidden="true" style="height:24px;width:auto">© <span id="year"></span> Erasight Lab. All rights reserved.</span>
+    <a href="../index.html" style="color:inherit">Back to all pilots</a>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
