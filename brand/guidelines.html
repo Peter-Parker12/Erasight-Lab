@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Erasight Brand Guidelines</title>
+<link rel="icon" type="image/png" href="../images/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: var(--font);
+    background: var(--ink);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); }
+  .wrap { max-width: var(--max-width); margin: 0 auto; padding: 0 var(--gutter); }
+  section { padding: var(--section-space) 0; border-top: 1px solid var(--line); }
+  .eyebrow {
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--accent); margin: 0 0 12px;
+  }
+  h1 { font-size: clamp(2.4rem, 5vw, 3.8rem); line-height: 1.05; margin: 0 0 16px; letter-spacing: -0.02em; font-weight: 800; }
+  h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); line-height: 1.15; margin: 0 0 14px; font-weight: 700; letter-spacing: -0.01em; }
+  h3 { font-size: 1.05rem; margin: 0 0 8px; font-weight: 600; }
+  p { margin: 0 0 14px; color: var(--muted); max-width: 68ch; }
+  code, .mono { font-family: var(--font-mono); font-size: 0.85em; color: var(--text); }
+  .lede { font-size: 1.12rem; color: var(--text); }
+
+  header.top {
+    padding: 80px 0 56px;
+    background:
+      radial-gradient(900px 400px at 85% -10%, rgba(34,211,238,0.14), transparent 60%),
+      radial-gradient(700px 400px at 0% 0%, rgba(124,92,255,0.12), transparent 60%),
+      var(--ink);
+  }
+  .meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+  .pill {
+    display: inline-flex; align-items: center; border-radius: var(--radius-pill);
+    border: 1px solid var(--line); background: var(--surface);
+    padding: 6px 14px; font-size: 0.85rem; color: var(--text);
+  }
+
+  .grid { display: grid; gap: 16px; }
+  .g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .g6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .card {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--radius-card); padding: 22px; box-shadow: var(--shadow-card);
+  }
+
+  /* Colour */
+  .swatch { border-radius: var(--radius-card); overflow: hidden; border: 1px solid var(--line); background: var(--surface); }
+  .swatch .chip { height: 120px; }
+  .swatch .info { padding: 14px 16px; }
+  .swatch .name { font-weight: 600; color: var(--text); margin: 0 0 2px; }
+  .swatch .hex { font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); margin: 0; }
+  .swatch .role { font-size: 0.82rem; color: var(--muted); margin: 6px 0 0; }
+  .ratio {
+    display: flex; height: 56px; border-radius: var(--radius-card); overflow: hidden;
+    border: 1px solid var(--line); margin-top: 18px;
+  }
+  .ratio div { display: flex; align-items: center; padding: 0 14px; font-size: 0.8rem; font-weight: 600; }
+
+  /* Type */
+  .type-row { border-bottom: 1px solid var(--line); padding: 18px 0; display: grid; grid-template-columns: 200px 1fr; gap: 20px; align-items: baseline; }
+  .type-row:last-child { border-bottom: 0; }
+  .type-row .spec { font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); }
+
+  /* Icons */
+  .icon-tile { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 22px 12px; text-align: center; }
+  .icon-tile img { width: 56px; height: 56px; }
+  .icon-tile span { font-size: 0.8rem; color: var(--muted); font-family: var(--font-mono); }
+  .icon-rule { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
+  .icon-rule img { width: 64px; height: 64px; }
+  .icon-rule .big { width: 96px; height: 96px; }
+
+  /* Components */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    border-radius: var(--radius-pill); padding: 12px 22px; font: inherit; font-weight: 600;
+    font-size: 0.95rem; text-decoration: none; border: 1px solid transparent; cursor: pointer;
+  }
+  .btn-primary { background: var(--accent); color: var(--accent-ink); }
+  .btn-ghost { background: transparent; color: var(--text); border-color: var(--line); }
+  .tag { display: inline-block; border-radius: var(--radius-pill); padding: 4px 12px; font-size: 0.78rem; font-weight: 600; }
+  .tag-accent { background: rgba(34,211,238,0.12); color: var(--accent); }
+  .tag-circuit { background: rgba(124,92,255,0.14); color: var(--circuit); }
+  .tag-success { background: rgba(52,211,153,0.14); color: var(--success); }
+  .tag-warning { background: rgba(251,191,36,0.14); color: var(--warning); }
+  .tag-danger { background: rgba(248,113,113,0.14); color: var(--danger); }
+  .stat { font-size: 2.2rem; font-weight: 800; color: var(--text); letter-spacing: -0.02em; margin: 0; }
+  .stat-label { font-size: 0.85rem; color: var(--muted); margin: 4px 0 0; }
+
+  /* Layout demo */
+  .demo-frame { border: 1px solid var(--line); border-radius: var(--radius-card); padding: 28px; background: var(--surface); }
+  .hi-line { height: 1px; background: linear-gradient(90deg, transparent, var(--accent), transparent); margin: 0 0 28px; opacity: 0.6; }
+
+  ul.rules { margin: 0; padding-left: 20px; color: var(--muted); }
+  ul.rules li { margin-bottom: 8px; }
+  ul.rules strong { color: var(--text); }
+  .do, .dont { border-radius: var(--radius-card); padding: 18px 20px; border: 1px solid var(--line); background: var(--surface); }
+  .do h3 { color: var(--success); }
+  .dont h3 { color: var(--danger); }
+
+  footer { padding: 40px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; }
+
+  @media (max-width: 900px) {
+    .g4, .g6 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .g3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .g2 { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    :root { --section-space: 56px; }
+    .g3, .g4, .g6 { grid-template-columns: 1fr 1fr; }
+    .type-row { grid-template-columns: 1fr; gap: 6px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <p class="eyebrow">Erasight Lab · Brand system v1.0</p>
+    <h1>Brand guidelines</h1>
+    <p class="lede">A hi-tech, precise identity. One set of fonts, layout, components and icons across every Erasight application. Only the accent colour changes per product.</p>
+    <div class="meta">
+      <span class="pill">Font: Inter</span>
+      <span class="pill">Default accent: Signal cyan #22D3EE</span>
+      <span class="pill">Dark base: Ink #0B1220</span>
+      <span class="pill">Shared tokens: tokens.css</span>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">01 · Essence</p>
+    <h2>Precise, quiet, technical</h2>
+    <p class="lede">Erasight builds working digital solutions in short pilots. The brand should feel like the instrument panel of a well-made lab: clear, measured and confident, with light used as a signal rather than decoration.</p>
+    <div class="grid g3" style="margin-top:28px">
+      <div class="card"><h3>Precise</h3><p>Clean grids, exact spacing and plain labels. Nothing decorative without a purpose.</p></div>
+      <div class="card"><h3>Luminous</h3><p>Dark surfaces with a single glowing signal colour that marks what matters.</p></div>
+      <div class="card"><h3>Honest</h3><p>Real status, real numbers, real names. No filler claims.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">02 · Logo</p>
+    <h2>Logo and mark</h2>
+    <p>The logo files live in <code>images/</code> (<code>logo-horizontal.png</code>, <code>logo-symbol.png</code>). Use them unchanged. Keep clear space equal to the height of the symbol on all sides, and never place the logo on a background where its contrast drops below 4.5:1.</p>
+    <div class="grid g2" style="margin-top:24px">
+      <div class="card" style="display:flex;align-items:center;justify-content:center;min-height:180px;background:var(--ink)">
+        <img src="../images/logo-horizontal.png" alt="Erasight Lab logo, horizontal" style="max-width:70%;height:auto">
+      </div>
+      <div class="card" style="display:flex;align-items:center;justify-content:center;min-height:180px;background:var(--ink)">
+        <img src="../images/logo-symbol.png" alt="Erasight Lab symbol" style="height:110px;width:auto">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">03 · Colour</p>
+    <h2>Signal palette</h2>
+    <p>Dark neutrals carry the layout. Signal cyan is the default accent for interactive and highlighted elements. Circuit violet is a secondary accent. Gold is kept for the logo mark only. Status colours are reserved for meaning.</p>
+    <div class="grid g4" style="margin-top:28px">
+      <div class="swatch"><div class="chip" style="background:#0B1220"></div><div class="info"><p class="name">Ink</p><p class="hex">#0B1220</p><p class="role">Page background</p></div></div>
+      <div class="swatch"><div class="chip" style="background:#111B2E"></div><div class="info"><p class="name">Surface</p><p class="hex">#111B2E</p><p class="role">Cards, panels</p></div></div>
+      <div class="swatch"><div class="chip" style="background:#1E2D47"></div><div class="info"><p class="name">Line</p><p class="hex">#1E2D47</p><p class="role">Borders, dividers</p></div></div>
+      <div class="swatch"><div class="chip" style="background:#8A9BB4"></div><div class="info"><p class="name">Muted</p><p class="hex">#8A9BB4</p><p class="role">Secondary text</p></div></div>
+      <div class="swatch"><div class="chip" style="background:#E6EDF7"></div><div class="info"><p class="name">Text</p><p class="hex">#E6EDF7</p><p class="role">Primary text</p></div></div>
+      <div class="swatch"><div class="chip" style="background:#22D3EE"></div><div class="info"><p class="name">Signal</p><p class="hex">#22D3EE</p><p class="role">Default accent</p></div></div>
+      <div class="swatch"><div class="chip" style="background:#7C5CFF"></div><div class="info"><p class="name">Circuit</p><p class="hex">#7C5CFF</p><p class="role">Secondary accent</p></div></div>
+      <div class="swatch"><div class="chip" style="background:#C9A44C"></div><div class="info"><p class="name">Gold</p><p class="hex">#C9A44C</p><p class="role">Logo mark only</p></div></div>
+    </div>
+    <div class="grid g3" style="margin-top:16px">
+      <div class="swatch"><div class="chip" style="background:#34D399;height:64px"></div><div class="info"><p class="name">Success</p><p class="hex">#34D399</p></div></div>
+      <div class="swatch"><div class="chip" style="background:#FBBF24;height:64px"></div><div class="info"><p class="name">Warning</p><p class="hex">#FBBF24</p></div></div>
+      <div class="swatch"><div class="chip" style="background:#F87171;height:64px"></div><div class="info"><p class="name">Danger</p><p class="hex">#F87171</p></div></div>
+    </div>
+    <div class="ratio">
+      <div style="flex:6;background:#0B1220;color:#E6EDF7">Ink 60%</div>
+      <div style="flex:3;background:#111B2E;color:#E6EDF7">Surface 30%</div>
+      <div style="flex:1;background:#22D3EE;color:#04111A">Signal 8%</div>
+      <div style="flex:0.5;background:#7C5CFF;color:#fff">2%</div>
+    </div>
+    <p style="margin-top:12px;font-size:0.9rem">Approximate use: 60% dark neutral, 30% surface, 8% accent, 2% secondary.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">04 · Typography</p>
+    <h2>Inter, used one way</h2>
+    <p>One family for every Erasight application: Inter. Headlines are heavy and tightly tracked; body text is regular with generous line height. Use the monospace stack only for code, IDs and technical values.</p>
+    <div style="margin-top:24px">
+      <div class="type-row"><div class="spec">Display · 800 · 3.8rem · -2%</div><div style="font-size:3.2rem;font-weight:800;letter-spacing:-0.02em;line-height:1.05">Build. Test. Scale.</div></div>
+      <div class="type-row"><div class="spec">Heading · 700 · 2.3rem · -1%</div><div style="font-size:2rem;font-weight:700;letter-spacing:-0.01em">Eight pilots, each with its own page</div></div>
+      <div class="type-row"><div class="spec">Subheading · 600 · 1.05rem</div><div style="font-size:1.1rem;font-weight:600">Sales tools for internal teams</div></div>
+      <div class="type-row"><div class="spec">Eyebrow · 700 · 0.75rem · +14% caps</div><div class="eyebrow" style="margin:0">Released pilot</div></div>
+      <div class="type-row"><div class="spec">Body · 400 · 1rem · 1.6</div><div style="color:var(--muted);max-width:68ch">Each pilot is a short, scoped build that tests one digital solution with real users before it is scaled.</div></div>
+      <div class="type-row"><div class="spec">Mono · ui-monospace · 0.85em</div><div class="mono">pilot_id: sales-tools · status: released</div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">05 · Layout</p>
+    <h2>Grid, spacing and shape</h2>
+    <p>Content sits on a single 1120px column with 24px gutters. Sections are separated by 88px of vertical space and a hairline rule. Cards use a 1rem radius; buttons and tags are fully rounded pills.</p>
+    <div class="grid g4" style="margin-top:24px">
+      <div class="card"><p class="stat">1120px</p><p class="stat-label">Max content width (--max-width)</p></div>
+      <div class="card"><p class="stat">24px</p><p class="stat-label">Gutter (--gutter)</p></div>
+      <div class="card"><p class="stat">88px</p><p class="stat-label">Section spacing (--section-space)</p></div>
+      <div class="card"><p class="stat">1rem</p><p class="stat-label">Card radius · pills use 9999px</p></div>
+    </div>
+    <div class="demo-frame" style="margin-top:24px">
+      <div class="grid g3">
+        <div class="card"><h3>Column</h3><p>Three equal columns collapse to two at 900px and one at 640px.</p></div>
+        <div class="card"><h3>Column</h3><p>Hairline rules separate sections, not heavy boxes.</p></div>
+        <div class="card"><h3>Column</h3><p>Glow appears only on the signal accent and hero backdrop.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">06 · Components</p>
+    <h2>Buttons, tags and status</h2>
+    <div class="card" style="display:flex;gap:14px;flex-wrap:wrap;align-items:center">
+      <a class="btn btn-primary" href="#">Start a pilot</a>
+      <a class="btn btn-ghost" href="#">View pilots</a>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
+      <span class="tag tag-accent">Released</span>
+      <span class="tag tag-circuit">Beta</span>
+      <span class="tag tag-success">Live</span>
+      <span class="tag tag-warning">In review</span>
+      <span class="tag tag-danger">Paused</span>
+    </div>
+    <div class="grid g3" style="margin-top:24px">
+      <div class="card"><p class="eyebrow" style="margin-bottom:8px">Card</p><h3>Pilot name</h3><p>Short description in muted text, one to two lines.</p></div>
+      <div class="card"><p class="eyebrow" style="margin-bottom:8px">Stat</p><p class="stat">8</p><p class="stat-label">Pilots in the lab</p></div>
+      <div class="card"><p class="eyebrow" style="margin-bottom:8px">Rule</p><p>Hairline divider, 1px, using the Line colour.</p><div class="hi-line"></div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">07 · Iconography</p>
+    <h2>Signal icon set</h2>
+    <p>Icons are 96×96 line drawings with a 4px stroke, round caps and round joins, drawn on the same grid for every product. Colour comes from the accent: the icons here use Signal cyan. A product icon takes the accent of its app; the drawing never changes.</p>
+    <div class="card" style="margin-top:24px">
+      <div class="icon-rule">
+        <img class="big" src="icons/crm.svg" alt="">
+        <div>
+          <h3>Construction</h3>
+          <p style="margin:0">Stroke only, no fills, no gradients. Keep details inside a 12px safe margin. Test at 24px before shipping.</p>
+        </div>
+      </div>
+    </div>
+    <div class="grid g6" style="margin-top:20px">
+      <div class="card icon-tile"><img src="icons/cung-di.svg" alt=""><span>cung-di</span></div>
+      <div class="card icon-tile"><img src="icons/handyman-booking.svg" alt=""><span>handyman-booking</span></div>
+      <div class="card icon-tile"><img src="icons/compliance-review.svg" alt=""><span>compliance-review</span></div>
+      <div class="card icon-tile"><img src="icons/ai-note-taker.svg" alt=""><span>ai-note-taker</span></div>
+      <div class="card icon-tile"><img src="icons/task-management.svg" alt=""><span>task-management</span></div>
+      <div class="card icon-tile"><img src="icons/crm.svg" alt=""><span>crm</span></div>
+      <div class="card icon-tile"><img src="icons/outreach.svg" alt=""><span>outreach</span></div>
+      <div class="card icon-tile"><img src="icons/sales-tools.svg" alt=""><span>sales-tools</span></div>
+      <div class="card icon-tile"><img src="icons/step-scope.svg" alt=""><span>step-scope</span></div>
+      <div class="card icon-tile"><img src="icons/step-decide.svg" alt=""><span>step-decide</span></div>
+      <div class="card icon-tile"><img src="icons/step-build.svg" alt=""><span>step-build</span></div>
+      <div class="card icon-tile"><img src="icons/step-test.svg" alt=""><span>step-test</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">08 · Applying per product</p>
+    <h2>One variable changes</h2>
+    <p>Every Erasight application imports <code>tokens.css</code> and may override only <code>--accent</code>. Everything else (font, layout, spacing, radius, components, neutrals and icon drawings) stays identical.</p>
+    <div class="card" style="margin-top:20px">
+<pre class="mono" style="margin:0;white-space:pre-wrap;color:var(--text)">/* In an Erasight application */
+@import "brand/tokens.css";
+:root {
+  --accent: #7C5CFF;      /* this product's accent only */
+  --accent-ink: #0B0614;
+}</pre>
+    </div>
+    <div class="grid g2" style="margin-top:20px">
+      <div class="do">
+        <h3>Do</h3>
+        <ul class="rules">
+          <li>Keep the Inter font and the token spacing.</li>
+          <li>Use the accent for the primary action and key highlights.</li>
+          <li>Use the icon drawings as they are, recoloured to the accent.</li>
+        </ul>
+      </div>
+      <div class="dont">
+        <h3>Don't</h3>
+        <ul class="rules">
+          <li>Change font, radius, grid or component shapes per product.</li>
+          <li>Use gold or status colours as a brand accent.</li>
+          <li>Redraw or restyle icons to match a product.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">09 · Graphics</p>
+    <h2>Glow and backdrop</h2>
+    <p>Graphics are used sparingly: one soft radial glow in the hero, and thin accent lines that fade at both ends. No photographs with coloured overlays, no stock illustration, no drop shadows on text.</p>
+    <div class="hi-line" style="margin-top:24px"></div>
+    <div class="card" style="background:radial-gradient(600px 240px at 80% 0%, rgba(34,211,238,0.18), transparent 60%), var(--surface);min-height:160px;display:flex;align-items:flex-end">
+      <p class="mono" style="margin:0">signal / 22D3EE · glow 18% · fade to transparent</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">10 · Export</p>
+    <h2>Using this standard</h2>
+    <ul class="rules">
+      <li><strong>Tokens:</strong> <code>brand/tokens.css</code> is the single source of colour, type, layout and shape values.</li>
+      <li><strong>Icons:</strong> <code>brand/icons/</code> holds the 12 signal-set SVGs. Copy them into an application as needed; do not redraw.</li>
+      <li><strong>Guidelines:</strong> this page is the reference. Read <code>brand/README.md</code> to set up a new application.</li>
+      <li><strong>Changes:</strong> change the neutrals or the layout only through this folder, so every application picks them up together.</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Erasight Lab · Brand guidelines v1.0</div>
+</footer>
+
+</body>
+</html>
