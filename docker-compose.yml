@@ -1,0 +1,18 @@
+services:
+  web:
+    build: .
+    image: erasight-lab-web:latest
+    restart: unless-stopped
+    # Host port 3920 is bound to loopback only, so the site is reachable
+    # from this machine and through the tunnel, not directly from the network.
+    ports:
+      - "127.0.0.1:3920:80"
+
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    environment:
+      - TUNNEL_TOKEN=${CLOUDFLARE_TUNNEL_TOKEN:?Set CLOUDFLARE_TUNNEL_TOKEN in .env}
+    depends_on:
+      - web
