@@ -1,0 +1,37 @@
+/* Erasight design tokens. Shared by every Erasight application.
+   Fixed across apps: typography, spacing, radius, layout, components.
+   Per app: only the accent (--accent) may change; the neutrals stay. */
+:root {
+  /* Neutrals (fixed) */
+  --ink: #0B1220;
+  --surface: #111B2E;
+  --line: #1E2D47;
+  --text: #E6EDF7;
+  --muted: #8A9BB4;
+
+  /* Brand colours */
+  --signal: #22D3EE;   /* default accent: signal cyan */
+  --circuit: #7C5CFF;  /* secondary accent */
+  --gold: #C9A44C;     /* logo mark colour, used sparingly */
+
+  /* Status (fixed) */
+  --success: #34D399;
+  --warning: #FBBF24;
+  --danger: #F87171;
+
+  /* Per-application accent: override this one variable in each app */
+  --accent: var(--signal);
+  --accent-ink: #04111A;
+
+  /* Typography (fixed) */
+  --font: Inter, "Inter Fallback", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Layout and shape (fixed) */
+  --max-width: 1120px;
+  --gutter: 24px;
+  --section-space: 88px;
+  --radius-card: 1rem;
+  --radius-pill: 9999px;
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
