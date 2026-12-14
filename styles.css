@@ -190,3 +190,16 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
   .nav ul { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; } }
+
+/* Product feature images */
+.shot { margin: 0; }
+.shot img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; display: block; background: var(--surface); }
+.shot figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 8px; }
+.shot-placeholder {
+  aspect-ratio: 16 / 10; width: 100%;
+  border: 1px dashed var(--line); border-radius: 8px;
+  display: grid; place-items: center; color: var(--muted);
+  font-family: var(--mono); font-size: 0.85rem; background: var(--surface);
+}
+.shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 40px; }
+@media (max-width: 640px) { .shots { grid-template-columns: minmax(0, 1fr); } }

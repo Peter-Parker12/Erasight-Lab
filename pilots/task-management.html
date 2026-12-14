@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Task Management Platform · Erasight Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<link rel="icon" type="image/png" sizes="64x64" href="../images/favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../images/apple-touch-icon.png">
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="../index.html"><img src="../images/logo-horizontal.png" alt="Erasight Lab" style="height:34px;width:auto;display:block"></a>
+    <ul>
+      <li><a href="../index.html#pilots">Pilots</a></li>
+      <li><a href="../index.html#process">How it works</a></li>
+      <li><a href="../index.html#about">About</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+    <a class="btn" href="../index.html#contact">Start a pilot</a>
+  </div>
+</header>
+
+<main>
+
+  <section class="pilot-hero">
+    <div class="wrap">
+      <p class="crumbs"><a href="../index.html">Home</a> / <a href="../index.html#pilots">Pilots</a> / Task Management Platform</p>
+      <span class="eyebrow">Productivity · Teams</span>
+      <h1>Task Management Platform</h1>
+      <p class="lead">A board-based workspace where teams organize projects into boards, lists, and cards, assign work, and move it forward together.</p>
+
+      <dl class="facts">
+        <div class="fact"><dt>Status</dt><dd>[to confirm]</dd></div>
+        <div class="fact"><dt>Layout</dt><dd>Boards, lists, and cards</dd></div>
+        <div class="fact"><dt>Access</dt><dd>Sign-in for every team member</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="eyebrow">The problem</span>
+      <h2>Work is spread across chats, sheets, and memory</h2>
+      <p>When tasks live in different tools, nobody knows who owns what or where a project stands. This pilot tests one shared board per project, where progress is visible without a status meeting.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="eyebrow">Features</span>
+      <h2>Plan, assign, and track</h2>
+      <div class="feature-list">
+        <article class="feature">
+          <h3>Boards for each project</h3>
+          <p>Each project gets a board, and each board holds lists such as To do, In progress, and Done.</p>
+        </article>
+        <article class="feature">
+          <h3>Cards you can drag</h3>
+          <p>Move a card between lists or reorder it, and the change is saved for the whole team.</p>
+        </article>
+        <article class="feature">
+          <h3>Owners and details</h3>
+          <p>Each card can have a description, an owner, and a due date, so it is clear who is doing what and by when.</p>
+        </article>
+        <article class="feature">
+          <h3>Team workspaces</h3>
+          <p>Teams sign in to their own workspace, and each workspace has its own boards and members.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="eyebrow">Product images</span>
+      <h2>See it in use</h2>
+      <div class="shots">
+        <figure class="shot">
+          <div class="shot-placeholder">[Screenshot: project board with lists and cards]</div>
+          <figcaption>A project board with lists and cards</figcaption>
+        </figure>
+        <figure class="shot">
+          <div class="shot-placeholder">[Screenshot: card details]</div>
+          <figcaption>A card with its owner, description, and due date</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="eyebrow">Success measures</span>
+      <h2>What the pilot will test</h2>
+      <ul class="checklist">
+        <li>Whether teams keep their work on the board instead of in side chats</li>
+        <li>How often a card is updated each week</li>
+        <li>How many status meetings the team drops after the pilot</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap cta-band">
+      <div>
+        <h2>Want to try it with your team?</h2>
+        <p class="muted" style="margin:6px 0 0">Tell us the team and project you want to start with, and we will scope the pilot.</p>
+      </div>
+      <a class="btn" href="../index.html#contact">Start a pilot</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span style="display:flex;align-items:center;gap:10px"><img src="../images/logo-symbol.png" alt="" aria-hidden="true" style="height:24px;width:auto">© <span id="year"></span> Erasight Lab. All rights reserved.</span>
+    <a href="../index.html" style="color:inherit">Back to all pilots</a>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
