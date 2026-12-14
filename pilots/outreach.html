@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Outreach Platform · Erasight Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<link rel="icon" type="image/png" sizes="64x64" href="../images/favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../images/apple-touch-icon.png">
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="../index.html"><img src="../images/logo-horizontal.png" alt="Erasight Lab" style="height:34px;width:auto;display:block"></a>
+    <ul>
+      <li><a href="../pilots.html">Pilots</a></li>
+      <li><a href="../how-it-works.html">How it works</a></li>
+      <li><a href="../case-study.html">Case study</a></li>
+      <li><a href="../about.html">About</a></li>
+      <li><a href="../contact.html">Contact</a></li>
+    </ul>
+    <a class="btn" href="../contact.html">Start a pilot</a>
+  </div>
+</header>
+<main>
+
+  <section class="pilot-hero">
+    <div class="wrap">
+      <p class="crumbs"><a href="../index.html">Home</a> / <a href="../pilots.html">Pilots</a> / Outreach Platform</p>
+      <span class="eyebrow">Released · Sales operations</span>
+      <h1>Outreach Platform</h1>
+      <p class="tagline">Lead management and AI-drafted outreach, with every user&#x27;s data kept separate.</p>
+      <p class="lead" style="margin-top:16px">A self-hosted, multi-user tool for tracking leads from first contact through replies. AI drafts personalized emails for due leads, and the system sends them within set guardrails.</p>
+      <div class="hero-actions">
+        <a class="btn" href="../contact.html">Start a pilot</a>
+        <a class="btn ghost" href="../pilots.html">All pilots</a>
+      </div>
+      <figure class="shot hero-cover"><img src="../images/covers/outreach.png" alt="Sample cover for Outreach Platform"></figure>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <dl class="facts stats4"><div class="fact"><dt>Status</dt><dd>Released</dd></div><div class="fact"><dt>Category</dt><dd>Sales operations</dd></div><div class="fact"><dt>Platform</dt><dd>Self-hosted web app</dd></div><div class="fact"><dt>Users</dt><dd>Multi-user, fully separate data</dd></div></dl>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="eyebrow">Our business</span>
+      <h2>The problem and how the pilot tackles it</h2>
+      <div class="grid2">
+        <article class="card">
+          <h3>The problem</h3>
+          <p>Sales teams track leads in spreadsheets, write follow-ups by hand, and lose track of who has been contacted, who replied, and who should not be contacted again.</p>
+        </article>
+        <article class="card">
+          <h3>Our approach</h3>
+          <p>One self-hosted workspace where the sending rules are enforced by the system, not left to memory.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="eyebrow">Key features</span>
+      <h2>What the pilot does</h2>
+      <div class="feature-list"><article class="feature"><span class="tag">Leads</span><h3 style="margin-top:12px">Lead tracking</h3><p>Company, country, domain, contact, inquiry, status, emails sent, and replies, with Excel and CSV import.</p></article><article class="feature"><span class="tag">AI drafting</span><h3 style="margin-top:12px">Personalized drafts</h3><p>Claude Code reads due leads through an MCP server and writes drafts. Leads already emailed get follow-up wording.</p></article><article class="feature"><span class="tag">Sending</span><h3 style="margin-top:12px">Own sending account</h3><p>Each user connects a Gmail or Outlook account with an app password, stored encrypted, and sets a signature.</p></article><article class="feature"><span class="tag">Automation</span><h3 style="margin-top:12px">Scheduled outreach</h3><p>A scheduled job runs Monday and Wednesday at 09:00 to draft and send emails to due leads.</p></article><article class="feature"><span class="tag">Guardrails</span><h3 style="margin-top:12px">Rules enforced in code</h3><p>A send cap per run, a cooldown between emails, and do-not-contact and rejected-lead blocks.</p></article><article class="feature"><span class="tag">Users</span><h3 style="margin-top:12px">Separate data per user</h3><p>Each user has their own leads, drafts, templates, settings, and sending account, separate from every other user.</p></article></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="eyebrow">What we measure</span>
+      <h2>Suggested success measures</h2>
+      <ul class="checklist"><li>Replies per 100 emails sent</li><li>Share of due leads contacted in each run</li><li>Time spent drafting and sending follow-ups</li></ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="eyebrow">Built with purpose</span>
+      <h2>Stack, scope, and who it is for</h2>
+      <div class="grid2">
+        <article class="card">
+          <h3>How it is built</h3>
+          <ul class="checklist"><li>Next.js 16 with the App Router and TypeScript</li><li>Prisma 7 with SQLite</li><li>NextAuth v5 sign-in with Tailwind CSS</li><li>Model Context Protocol server for Claude Code</li></ul>
+        </article>
+        <article class="card">
+          <h3>Scope and audience</h3>
+          <ul class="checklist"><li>Gmail and Outlook sending with app passwords</li><li>Excel and CSV lead import</li><li>Admin creates and manages user logins</li><li>Gmail allows about 500 emails a day</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap cta-band">
+      <div>
+        <h2>Let's build something meaningful together</h2>
+        <p class="muted" style="margin:6px 0 0">Tell us your team size and sales process and we will scope a pilot with you.</p>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a class="btn" href="../contact.html">Start a pilot</a>
+        <a class="btn ghost" href="../pilots.html">All pilots</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap" style="display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap">
+    <div>
+      <span style="display:flex;align-items:center;gap:10px"><img src="../images/logo-symbol.png" alt="" aria-hidden="true" style="height:24px;width:auto">© <span id="year"></span> Erasight Lab. All rights reserved.</span>
+      <p class="muted" style="margin:10px 0 0;font-size:0.85rem">[Address line] · [Company registration]</p>
+    </div>
+    <div class="footer-cols">
+      <ul>
+        <li><a href="../pilots.html">Pilots</a></li>
+        <li><a href="../how-it-works.html">How it works</a></li>
+      </ul>
+      <ul>
+        <li><a href="../case-study.html">Case study</a></li>
+        <li><a href="../about.html">About</a></li>
+      </ul>
+      <ul>
+        <li><a href="../contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
