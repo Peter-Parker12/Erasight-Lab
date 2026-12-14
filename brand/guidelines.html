@@ -159,13 +159,26 @@
   <div class="wrap">
     <p class="eyebrow">02 · Logo</p>
     <h2>Logo and mark</h2>
-    <p>The logo files live in <code>images/</code> (<code>logo-horizontal.png</code>, <code>logo-symbol.png</code>). Use them unchanged. Keep clear space equal to the height of the symbol on all sides, and never place the logo on a background where its contrast drops below 4.5:1.</p>
+    <p>The mark is a lab flask with a trend line rising inside it: a measured result, tested in a short pilot. It is drawn with the same 4px-style round stroke as the icon set, in signal cyan. The wordmark is Inter ExtraBold, lowercase, followed by "lab" in Inter Medium in the accent colour. Files are in <code>brand/logo/</code>; use them unchanged.</p>
     <div class="grid g2" style="margin-top:24px">
       <div class="card" style="display:flex;align-items:center;justify-content:center;min-height:180px;background:var(--ink)">
-        <img src="../images/logo-horizontal.png" alt="Erasight Lab logo, horizontal" style="max-width:70%;height:auto">
+        <img src="logo/erasight-lab-logo.svg" alt="Erasight Lab logo, for dark backgrounds" style="max-width:80%;height:auto">
       </div>
-      <div class="card" style="display:flex;align-items:center;justify-content:center;min-height:180px;background:var(--ink)">
-        <img src="../images/logo-symbol.png" alt="Erasight Lab symbol" style="height:110px;width:auto">
+      <div class="card" style="display:flex;align-items:center;justify-content:center;min-height:180px;background:#ffffff">
+        <img src="logo/erasight-lab-logo-light.svg" alt="Erasight Lab logo, for light backgrounds" style="max-width:80%;height:auto">
+      </div>
+      <div class="card" style="display:flex;align-items:center;justify-content:center;gap:32px;min-height:180px;background:var(--ink)">
+        <img src="logo/erasight-lab-symbol.svg" alt="Erasight Lab symbol" style="height:96px;width:auto">
+        <img src="logo/erasight-lab-icon.svg" alt="Erasight Lab app icon" style="height:112px;width:auto">
+      </div>
+      <div class="card">
+        <h3>Usage</h3>
+        <ul class="rules">
+          <li><strong>Clear space:</strong> keep a margin equal to the flask's neck width on every side.</li>
+          <li><strong>Minimum size:</strong> 24px tall for the symbol, 96px wide for the full logo.</li>
+          <li><strong>Backgrounds:</strong> the dark logo goes on ink or surface; the light logo goes on white or light grey. Do not recolour, stretch, outline or add effects.</li>
+          <li><strong>App icon:</strong> the rounded tile (<code>erasight-lab-icon.svg</code>) is for app stores, favicons and avatars. <code>erasight-lab-icon-square.svg</code> is the full-bleed version for platforms that round the corners themselves.</li>
+        </ul>
       </div>
     </div>
   </div>
@@ -175,7 +188,7 @@
   <div class="wrap">
     <p class="eyebrow">03 · Colour</p>
     <h2>Signal palette</h2>
-    <p>Dark neutrals carry the layout. Signal cyan is the default accent for interactive and highlighted elements. Circuit violet is a secondary accent. Gold is kept for the logo mark only. Status colours are reserved for meaning.</p>
+    <p>Dark neutrals carry the layout. Signal cyan is the default accent for interactive and highlighted elements. Circuit violet is a secondary accent. Gold belongs to the parent Erasight brand and is not used in Erasight Lab materials. Status colours are reserved for meaning.</p>
     <div class="grid g4" style="margin-top:28px">
       <div class="swatch"><div class="chip" style="background:#0B1220"></div><div class="info"><p class="name">Ink</p><p class="hex">#0B1220</p><p class="role">Page background</p></div></div>
       <div class="swatch"><div class="chip" style="background:#111B2E"></div><div class="info"><p class="name">Surface</p><p class="hex">#111B2E</p><p class="role">Cards, panels</p></div></div>
@@ -184,7 +197,7 @@
       <div class="swatch"><div class="chip" style="background:#E6EDF7"></div><div class="info"><p class="name">Text</p><p class="hex">#E6EDF7</p><p class="role">Primary text</p></div></div>
       <div class="swatch"><div class="chip" style="background:#22D3EE"></div><div class="info"><p class="name">Signal</p><p class="hex">#22D3EE</p><p class="role">Default accent</p></div></div>
       <div class="swatch"><div class="chip" style="background:#7C5CFF"></div><div class="info"><p class="name">Circuit</p><p class="hex">#7C5CFF</p><p class="role">Secondary accent</p></div></div>
-      <div class="swatch"><div class="chip" style="background:#C9A44C"></div><div class="info"><p class="name">Gold</p><p class="hex">#C9A44C</p><p class="role">Logo mark only</p></div></div>
+      <div class="swatch"><div class="chip" style="background:#C9A44C"></div><div class="info"><p class="name">Gold</p><p class="hex">#C9A44C</p><p class="role">Parent brand only</p></div></div>
     </div>
     <div class="grid g3" style="margin-top:16px">
       <div class="swatch"><div class="chip" style="background:#34D399;height:64px"></div><div class="info"><p class="name">Success</p><p class="hex">#34D399</p></div></div>
@@ -318,7 +331,7 @@
         <h3>Don't</h3>
         <ul class="rules">
           <li>Change font, radius, grid or component shapes per product.</li>
-          <li>Use gold or status colours as a brand accent.</li>
+          <li>Use gold, or status colours, as a brand accent.</li>
           <li>Redraw or restyle icons to match a product.</li>
         </ul>
       </div>
@@ -344,6 +357,7 @@
     <h2>Using this standard</h2>
     <ul class="rules">
       <li><strong>Tokens:</strong> <code>brand/tokens.css</code> is the single source of colour, type, layout and shape values.</li>
+      <li><strong>Logo:</strong> <code>brand/logo/</code> holds the logo, symbol and app icon as SVG, with PNG exports (dark and light variants, favicon and Apple touch icon).</li>
       <li><strong>Icons:</strong> <code>brand/icons/</code> holds the 12 signal-set SVGs. Copy them into an application as needed; do not redraw.</li>
       <li><strong>Guidelines:</strong> this page is the reference. Read <code>brand/README.md</code> to set up a new application.</li>
       <li><strong>Changes:</strong> change the neutrals or the layout only through this folder, so every application picks them up together.</li>

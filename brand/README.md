@@ -5,6 +5,7 @@ Shared identity for every Erasight application.
 ## What is here
 
 - `tokens.css`: colour, font, layout and shape tokens. Import this in every app.
+- `logo/`: the Erasight Lab logo (dark and light), symbol and app icon, as SVG with PNG exports.
 - `icons/`: the 12 signal-set icons (96×96 SVG, stroke-only).
 - `guidelines.html`: the reference page. Open it in a browser to read the rules.
 
@@ -36,7 +37,7 @@ Do not override any other token. If a value needs to change for every product, c
 | `--text` | #E6EDF7 | Primary text |
 | `--signal` | #22D3EE | Default accent |
 | `--circuit` | #7C5CFF | Secondary accent |
-| `--gold` | #C9A44C | Logo mark only |
+| `--gold` | #C9A44C | Parent Erasight brand only |
 | `--success` / `--warning` / `--danger` | #34D399 / #FBBF24 / #F87171 | Status |
 
 ## Icons
@@ -46,3 +47,7 @@ Icons are drawn once on a 96×96 grid with a 4px round-cap stroke. The files in 
 ## Changing the brand
 
 Edit `tokens.css` and `guidelines.html` together, then bump the version in the guidelines footer.
+
+## Logo
+
+The mark is a lab flask with a trend line rising inside it. Use the files in `logo/` unchanged: `erasight-lab-logo.svg` on dark backgrounds, `erasight-lab-logo-light.svg` on light ones, `erasight-lab-icon.svg` for app tiles and avatars. The wordmark is converted to outlines, so the SVGs need no fonts installed.

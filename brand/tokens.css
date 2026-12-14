@@ -12,7 +12,7 @@
   /* Brand colours */
   --signal: #22D3EE;   /* default accent: signal cyan */
   --circuit: #7C5CFF;  /* secondary accent */
-  --gold: #C9A44C;     /* logo mark colour, used sparingly */
+  --gold: #C9A44C;     /* parent Erasight brand only; not used in Lab materials */
 
   /* Status (fixed) */
   --success: #34D399;
