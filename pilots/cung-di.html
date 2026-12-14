@@ -26,62 +26,41 @@
     <a class="btn" href="../contact.html">Start a pilot</a>
   </div>
 </header>
-
 <main>
 
   <section class="pilot-hero">
     <div class="wrap">
       <p class="crumbs"><a href="../index.html">Home</a> / <a href="../pilots.html">Pilots</a> / Cùng Đi</p>
-      <img class="pilot-icon" src="../images/icons/cung-di.svg" alt="">
       <span class="eyebrow">Released · Companion booking</span>
       <h1>Cùng Đi</h1>
-      <p class="lead">A companion-booking web app in Vietnamese and English. Customers browse verified members, send booking requests, and chat once a booking is accepted.</p>
-
-      <dl class="facts">
-        <div class="fact"><dt>Status</dt><dd>Released</dd></div>
-        <div class="fact"><dt>Languages</dt><dd>Vietnamese and English</dd></div>
-        <div class="fact"><dt>Platform</dt><dd>Web app</dd></div>
-      </dl>
-    <figure class="shot" style="margin-top:40px"><img src="../images/covers/cung-di.png" alt="Sample cover for Cùng Đi"></figure>
+      <p class="tagline">Trusted, safe bookings between customers and verified members.</p>
+      <p class="lead" style="margin-top:16px">A companion-booking web app in Vietnamese and English. Customers browse verified members, send booking requests, and chat once a booking is accepted.</p>
+      <div class="hero-actions">
+        <a class="btn" href="../contact.html">Start a pilot</a>
+        <a class="btn ghost" href="../pilots.html">All pilots</a>
+      </div>
+      <figure class="shot hero-cover"><img src="../images/covers/cung-di.png" alt="Sample cover for Cùng Đi"></figure>
     </div>
   </section>
 
   <section>
     <div class="wrap">
-      <span class="eyebrow">The problem</span>
-      <h2>Trusted, safe bookings between customers and verified members</h2>
-      <p>Companion bookings depend on trust. Members need to be real and approved, contact details should stay on the platform until a booking is confirmed, and anyone who feels unsafe needs a fast route to help.</p>
+      <dl class="facts stats4"><div class="fact"><dt>Status</dt><dd>Released</dd></div><div class="fact"><dt>Category</dt><dd>Companion booking</dd></div><div class="fact"><dt>Platform</dt><dd>Web app</dd></div><div class="fact"><dt>Languages</dt><dd>Vietnamese and English</dd></div></dl>
     </div>
   </section>
 
   <section>
     <div class="wrap">
-      <span class="eyebrow">What the pilot includes</span>
-      <h2>Controls built into each step</h2>
-      <div class="feature-list">
-        <article class="feature">
-          <h3>Verified members</h3>
-          <p>Sign-up with email or phone verification. Members upload an ID and a profile photo, and an admin reviews each submission before the account is approved.</p>
+      <span class="eyebrow">Our business</span>
+      <h2>The problem and how the pilot tackles it</h2>
+      <div class="grid2">
+        <article class="card">
+          <h3>The problem</h3>
+          <p>Companion bookings depend on trust. Members need to be real and approved, contact details should stay on the platform until a booking is confirmed, and anyone who feels unsafe needs a fast route to help.</p>
         </article>
-        <article class="feature">
-          <h3>Booking requests with rules</h3>
-          <p>Customers send a request with an activity, date, start time, hours, and a public meeting place. The system blocks past times, overlapping requests, and bookings with unapproved members.</p>
-        </article>
-        <article class="feature">
-          <h3>Chat that protects contact details</h3>
-          <p>Chat opens only after a booking is accepted. Phone numbers, links, and off-platform keywords are masked.</p>
-        </article>
-        <article class="feature">
-          <h3>SOS alerts</h3>
-          <p>One press records an alert and notifies every admin in the app and by email, with the person's details and a map link. Unresolved alerts are sent again at 5, 10, and 20 minutes.</p>
-        </article>
-        <article class="feature">
-          <h3>Reviews after completed bookings</h3>
-          <p>A booking can only be marked completed after it has started, and that unlocks reviews, so ratings reflect real meetings.</p>
-        </article>
-        <article class="feature">
-          <h3>Consent and account safety</h3>
-          <p>Sign-up records consent to the terms, the privacy policy, and processing of personal data, with version, time, and IP. Password reset uses one-time links and signs out other sessions.</p>
+        <article class="card">
+          <h3>Our approach</h3>
+          <p>Verification, booking rules, masked chat, and SOS alerts are part of the core flow, not add-ons.</p>
         </article>
       </div>
     </div>
@@ -89,44 +68,71 @@
 
   <section>
     <div class="wrap">
-      <span class="eyebrow">How it is built</span>
-      <h2>Stack and deployment</h2>
-      <ul class="checklist">
-        <li>Web front end in Next.js</li>
-        <li>API in Fastify with Prisma, and real-time chat through Socket.IO</li>
-        <li>Postgres database, with schema changes managed as migrations</li>
-        <li>Packaged with Docker and deployed on a private server behind a secure tunnel</li>
-      </ul>
+      <span class="eyebrow">Key features</span>
+      <h2>What the pilot does</h2>
+      <div class="feature-list"><article class="feature"><span class="tag">Verification</span><h3 style="margin-top:12px">Verified members</h3><p>Email or phone verification, ID and student-card upload, and admin review before approval.</p></article><article class="feature"><span class="tag">Booking</span><h3 style="margin-top:12px">Booking requests with rules</h3><p>Activity, date, start time, hours, and meeting place. Past times, overlaps, and unapproved members are blocked.</p></article><article class="feature"><span class="tag">Chat</span><h3 style="margin-top:12px">Protected chat</h3><p>Opens only after a booking is accepted. Phone numbers, links, and off-platform keywords are masked.</p></article><article class="feature"><span class="tag">Safety</span><h3 style="margin-top:12px">SOS alerts</h3><p>One press notifies every admin with the person&#x27;s details and a map link. Unresolved alerts repeat at 5, 10, and 20 minutes.</p></article><article class="feature"><span class="tag">Trust</span><h3 style="margin-top:12px">Reviews after completed bookings</h3><p>Reviews unlock only after a booking has started and is marked complete.</p></article><article class="feature"><span class="tag">Account</span><h3 style="margin-top:12px">Consent and account safety</h3><p>Consent is recorded with version, time, and IP. Password reset uses one-time links.</p></article></div>
     </div>
   </section>
 
   <section>
     <div class="wrap">
-      <span class="eyebrow">Scope of the pilot</span>
-      <h2>What is not included yet</h2>
-      <ul class="checklist">
-        <li>Payments are not included in this pilot.</li>
-        <li>Prices per service or session are not set in this pilot.</li>
-      </ul>
+      <span class="eyebrow">What we measure</span>
+      <h2>Trust and safety checks the pilot will test</h2>
+      <ul class="checklist"><li>Share of bookings with a verified member on both sides</li><li>Messages blocked by the contact-masking rules</li><li>Time from SOS press to staff acknowledgement</li></ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="eyebrow">Built with purpose</span>
+      <h2>Stack, scope, and who it is for</h2>
+      <div class="grid2">
+        <article class="card">
+          <h3>How it is built</h3>
+          <ul class="checklist"><li>Web front end in Next.js</li><li>API in Fastify with Prisma and Socket.IO chat</li><li>Postgres with schema migrations</li><li>Docker on a private server behind a secure tunnel</li></ul>
+        </article>
+        <article class="card">
+          <h3>Scope and audience</h3>
+          <ul class="checklist"><li>Payments are not included in this pilot.</li><li>Per-service pricing is not set in this pilot.</li><li>Built for Vietnamese and English users.</li></ul>
+        </article>
+      </div>
     </div>
   </section>
 
   <section>
     <div class="wrap cta-band">
       <div>
-        <h2>Want to run a similar pilot?</h2>
-        <p class="muted" style="margin:6px 0 0">Tell us the problem you want to test and we will scope it with you.</p>
+        <h2>Let's build something meaningful together</h2>
+        <p class="muted" style="margin:6px 0 0">Tell us your use case and we will scope a pilot with you.</p>
       </div>
-      <a class="btn" href="../contact.html">Start a pilot</a>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a class="btn" href="../contact.html">Start a pilot</a>
+        <a class="btn ghost" href="../pilots.html">All pilots</a>
+      </div>
     </div>
   </section>
 
 </main>
 
 <footer>
-  <div class="wrap">
-    <span style="display:flex;align-items:center;gap:10px"><img src="../images/logo-symbol.png" alt="" aria-hidden="true" style="height:24px;width:auto">© <span id="year"></span> Erasight Lab. All rights reserved.</span>
-    <a href="../pilots.html" style="color:inherit">Back to all pilots</a>
+  <div class="wrap" style="display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap">
+    <div>
+      <span style="display:flex;align-items:center;gap:10px"><img src="../images/logo-symbol.png" alt="" aria-hidden="true" style="height:24px;width:auto">© <span id="year"></span> Erasight Lab. All rights reserved.</span>
+      <p class="muted" style="margin:10px 0 0;font-size:0.85rem">[Address line] · [Company registration]</p>
+    </div>
+    <div class="footer-cols">
+      <ul>
+        <li><a href="../pilots.html">Pilots</a></li>
+        <li><a href="../how-it-works.html">How it works</a></li>
+      </ul>
+      <ul>
+        <li><a href="../case-study.html">Case study</a></li>
+        <li><a href="../about.html">About</a></li>
+      </ul>
+      <ul>
+        <li><a href="../contact.html">Contact</a></li>
+      </ul>
+    </div>
   </div>
 </footer>
 

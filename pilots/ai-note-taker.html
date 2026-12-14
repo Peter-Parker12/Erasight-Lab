@@ -26,54 +26,41 @@
     <a class="btn" href="../contact.html">Start a pilot</a>
   </div>
 </header>
-
 <main>
 
   <section class="pilot-hero">
     <div class="wrap">
       <p class="crumbs"><a href="../index.html">Home</a> / <a href="../pilots.html">Pilots</a> / AI Note Taker</p>
-      <img class="pilot-icon" src="../images/icons/ai-note-taker.svg" alt="">
-      <span class="eyebrow">AI · Meetings</span>
+      <span class="eyebrow">Released · AI · Meetings</span>
       <h1>AI Note Taker</h1>
-      <p class="lead">A Chrome extension and web app that records meetings, transcribes them, and turns each one into a recap with action items. Every meeting ends up in a searchable archive you can ask questions of.</p>
-
-      <dl class="facts">
-        <div class="fact"><dt>Status</dt><dd>Released</dd></div>
-        <div class="fact"><dt>Works with</dt><dd>Google Meet, Zoom (web), any browser tab</dd></div>
-        <div class="fact"><dt>Export</dt><dd>Markdown and plain text</dd></div>
-      </dl>
-    <figure class="shot" style="margin-top:40px"><img src="../images/covers/ai-note-taker.png" alt="Sample cover"></figure>
+      <p class="tagline">Every meeting recorded, summarized, and searchable.</p>
+      <p class="lead" style="margin-top:16px">A Chrome extension and web app that records meetings, transcribes them, and turns each one into a recap with action items. Every meeting ends up in a searchable archive you can ask questions of.</p>
+      <div class="hero-actions">
+        <a class="btn" href="../contact.html">Start a pilot</a>
+        <a class="btn ghost" href="../pilots.html">All pilots</a>
+      </div>
+      <figure class="shot hero-cover"><img src="../images/covers/ai-note-taker.png" alt="Sample cover for AI Note Taker"></figure>
     </div>
   </section>
 
   <section>
     <div class="wrap">
-      <span class="eyebrow">The problem</span>
-      <h2>Meetings end, and the decisions are lost</h2>
-      <p>People take notes in different places, action items get forgotten, and finding what was decided last month means searching through old calendar entries. This pilot tests a single place where every meeting is recorded, summarized, and searchable.</p>
+      <dl class="facts stats4"><div class="fact"><dt>Status</dt><dd>Released</dd></div><div class="fact"><dt>Category</dt><dd>AI · Meetings</dd></div><div class="fact"><dt>Platform</dt><dd>Chrome extension and web app</dd></div><div class="fact"><dt>Export</dt><dd>Markdown and plain text</dd></div></dl>
     </div>
   </section>
 
   <section>
     <div class="wrap">
-      <span class="eyebrow">Features</span>
-      <h2>From recording to recap</h2>
-      <div class="feature-list">
-        <article class="feature">
-          <h3>Record any meeting tab</h3>
-          <p>The extension records tab audio and the microphone on separate channels, so your speech and the other participants' are told apart without extra processing.</p>
+      <span class="eyebrow">Our business</span>
+      <h2>The problem and how the pilot tackles it</h2>
+      <div class="grid2">
+        <article class="card">
+          <h3>The problem</h3>
+          <p>People take notes in different places, action items get forgotten, and finding what was decided last month means searching through old calendar entries.</p>
         </article>
-        <article class="feature">
-          <h3>Transcribe</h3>
-          <p>Each recording is transcribed by a background worker, and the transcript is saved with the meeting.</p>
-        </article>
-        <article class="feature">
-          <h3>Recap with action items</h3>
-          <p>A written summary of each meeting lists the decisions and the action items, ready to share.</p>
-        </article>
-        <article class="feature">
-          <h3>Searchable archive and chat</h3>
-          <p>Search across every meeting, or ask questions in chat and get answers based on the recorded meetings.</p>
+        <article class="card">
+          <h3>Our approach</h3>
+          <p>One place where every meeting is recorded, summarized, and searchable, so decisions stay with the team.</p>
         </article>
       </div>
     </div>
@@ -81,51 +68,71 @@
 
   <section>
     <div class="wrap">
-      <span class="eyebrow">Product images</span>
-      <h2>See it in use</h2>
-      <div class="shots">
-        <figure class="shot">
-          <div class="shot-placeholder">[Screenshot: recording in the extension]</div>
-          <figcaption>Recording a meeting from the browser extension</figcaption>
-        </figure>
-        <figure class="shot">
-          <div class="shot-placeholder">[Screenshot: meeting recap with action items]</div>
-          <figcaption>A recap with decisions and action items</figcaption>
-        </figure>
-      </div>
+      <span class="eyebrow">Key features</span>
+      <h2>What the pilot does</h2>
+      <div class="feature-list"><article class="feature"><span class="tag">Record</span><h3 style="margin-top:12px">Record any meeting tab</h3><p>The extension records tab audio and the microphone on separate channels, so speakers are told apart without extra processing.</p></article><article class="feature"><span class="tag">Transcribe</span><h3 style="margin-top:12px">Transcripts saved per meeting</h3><p>A background worker transcribes each recording and saves the transcript with the meeting.</p></article><article class="feature"><span class="tag">Recap</span><h3 style="margin-top:12px">Recap with action items</h3><p>A written summary lists the decisions and action items, ready to share.</p></article><article class="feature"><span class="tag">Search</span><h3 style="margin-top:12px">Searchable archive and chat</h3><p>Search across every meeting, or ask questions in chat and get answers from the recorded meetings.</p></article></div>
     </div>
   </section>
 
   <section>
     <div class="wrap">
-      <span class="eyebrow">How it is built</span>
-      <h2>Stack and deployment</h2>
-      <ul class="checklist">
-        <li>Chrome extension (Manifest V3) for recording</li>
-        <li>Web app in Next.js with a background job worker</li>
-        <li>Postgres database, with Prisma for data access</li>
-        <li>AI models for recaps and chat; speech-to-text providers can be compared on the same audio</li>
-        <li>Packaged with Docker and deployed on a private server</li>
-      </ul>
+      <span class="eyebrow">What we measure</span>
+      <h2>Suggested success measures</h2>
+      <ul class="checklist"><li>Share of meetings recorded and summarized</li><li>Time spent writing up meeting notes</li><li>Share of action items completed by their due date</li></ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="eyebrow">Built with purpose</span>
+      <h2>Stack, scope, and who it is for</h2>
+      <div class="grid2">
+        <article class="card">
+          <h3>How it is built</h3>
+          <ul class="checklist"><li>Chrome extension (Manifest V3) for recording</li><li>Next.js web app with a background job worker</li><li>Postgres with Prisma</li><li>AI models for recaps and chat</li></ul>
+        </article>
+        <article class="card">
+          <h3>Scope and audience</h3>
+          <ul class="checklist"><li>Google Meet, Zoom on the web, and any browser tab</li><li>Markdown and plain-text export</li><li>Packaged with Docker for a private server</li></ul>
+        </article>
+      </div>
     </div>
   </section>
 
   <section>
     <div class="wrap cta-band">
       <div>
-        <h2>Want to test this on your meetings?</h2>
-        <p class="muted" style="margin:6px 0 0">Tell us which meetings and teams you want to try it with, and we will scope the pilot.</p>
+        <h2>Let's build something meaningful together</h2>
+        <p class="muted" style="margin:6px 0 0">Tell us which meetings and teams you want to try it with and we will scope the pilot.</p>
       </div>
-      <a class="btn" href="../contact.html">Start a pilot</a>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a class="btn" href="../contact.html">Start a pilot</a>
+        <a class="btn ghost" href="../pilots.html">All pilots</a>
+      </div>
     </div>
   </section>
 
 </main>
 
 <footer>
-  <div class="wrap">
-    <span style="display:flex;align-items:center;gap:10px"><img src="../images/logo-symbol.png" alt="" aria-hidden="true" style="height:24px;width:auto">© <span id="year"></span> Erasight Lab. All rights reserved.</span>
-    <a href="../pilots.html" style="color:inherit">Back to all pilots</a>
+  <div class="wrap" style="display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap">
+    <div>
+      <span style="display:flex;align-items:center;gap:10px"><img src="../images/logo-symbol.png" alt="" aria-hidden="true" style="height:24px;width:auto">© <span id="year"></span> Erasight Lab. All rights reserved.</span>
+      <p class="muted" style="margin:10px 0 0;font-size:0.85rem">[Address line] · [Company registration]</p>
+    </div>
+    <div class="footer-cols">
+      <ul>
+        <li><a href="../pilots.html">Pilots</a></li>
+        <li><a href="../how-it-works.html">How it works</a></li>
+      </ul>
+      <ul>
+        <li><a href="../case-study.html">Case study</a></li>
+        <li><a href="../about.html">About</a></li>
+      </ul>
+      <ul>
+        <li><a href="../contact.html">Contact</a></li>
+      </ul>
+    </div>
   </div>
 </footer>
 
