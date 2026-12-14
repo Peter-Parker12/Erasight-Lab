@@ -50,4 +50,4 @@ Edit `tokens.css` and `guidelines.html` together, then bump the version in the g
 
 ## Logo
 
-The mark is a lab flask with a trend line rising inside it. Use the files in `logo/` unchanged: `erasight-lab-logo.svg` on dark backgrounds, `erasight-lab-logo-light.svg` on light ones, `erasight-lab-icon.svg` for app tiles and avatars. The wordmark is converted to outlines, so the SVGs need no fonts installed.
+The mark is a gradient hexagon holding an "E" whose middle bar ends in a circuit-trace node. Use the files in `logo/` unchanged: `erasight-lab-logo.svg` on dark backgrounds, `erasight-lab-logo-light.svg` on light ones, `erasight-lab-icon.svg` for app tiles and avatars. The wordmark is converted to outlines, so the SVGs need no fonts installed.
