@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pilots · Erasight Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" type="image/png" sizes="64x64" href="images/favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="index.html"><img src="images/logo-horizontal.png" alt="Erasight Lab" style="height:34px;width:auto;display:block"></a>
+    <ul>
+      <li><a href="pilots.html">Pilots</a></li>
+      <li><a href="how-it-works.html">How it works</a></li>
+      <li><a href="case-study.html">Case study</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <a class="btn" href="contact.html">Start a pilot</a>
+  </div>
+</header>
+
+<main>
+
+  <section class="pilot-hero">
+    <div class="wrap">
+      <p class="crumbs"><a href="index.html">Home</a> / Pilots</p>
+      <span class="eyebrow">Our pilots</span>
+      <h1>Six pilots, each with its own page</h1>
+      <p class="lead">Each pilot tests one real problem with real users. Open a pilot to see the problem, the features, and how it is built.</p>
+
+      <dl class="facts">
+        <div class="fact"><dt>Pilots in total</dt><dd>6</dd></div>
+        <div class="fact"><dt>Status</dt><dd>6 released</dd></div>
+        <div class="fact"><dt>Areas</dt><dd>Meetings, tasks, sales, compliance, home services, companion booking</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="grid">
+        <article class="card">
+          <span class="tag">Released · Companion booking</span>
+          <h3>Cùng Đi</h3>
+          <p>A companion-booking app in Vietnamese and English. Customers request bookings with verified members, and chat opens once a booking is accepted.</p>
+          <a class="more" href="pilots/cung-di.html">Read the pilot →</a>
+        </article>
+        <article class="card">
+          <span class="tag">Released · Home services</span>
+          <h3>Handyman Booking</h3>
+          <p>Book a handyman and get repairs and fixes done at home.</p>
+          <a class="more" href="pilots/handyman-booking.html">Read the pilot →</a>
+        </article>
+        <article class="card">
+          <span class="tag">Released · Compliance</span>
+          <h3>Compliance Review Solution</h3>
+          <p>Reviews content against approved rules, flags anything that needs attention, and suggests a corrected version.</p>
+          <a class="more" href="pilots/compliance-review.html">Read the pilot →</a>
+        </article>
+        <article class="card">
+          <span class="tag">AI · Meetings</span>
+          <h3>AI Note Taker</h3>
+          <p>Records meetings, transcribes them, and turns each one into a recap with action items, in a searchable archive.</p>
+          <a class="more" href="pilots/ai-note-taker.html">Read the pilot →</a>
+        </article>
+        <article class="card">
+          <span class="tag">Productivity · Teams</span>
+          <h3>Task Management Platform</h3>
+          <p>Boards, lists, and cards for planning projects, assigning owners, and tracking progress as a team.</p>
+          <a class="more" href="pilots/task-management.html">Read the pilot →</a>
+        </article>
+        <article class="card">
+          <span class="tag">Sales · Customers</span>
+          <h3>CRM</h3>
+          <p>One record for every company, contact, and deal, with tasks, notes, and workflows that keep the pipeline moving.</p>
+          <a class="more" href="pilots/crm.html">Read the pilot →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap cta-band">
+      <div>
+        <h2>Want a pilot for your problem?</h2>
+        <p class="muted" style="margin:6px 0 0">Tell us the problem and we will scope a short pilot with you.</p>
+      </div>
+      <a class="btn" href="contact.html">Start a pilot</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span style="display:flex;align-items:center;gap:10px"><img src="images/logo-symbol.png" alt="" aria-hidden="true" style="height:24px;width:auto">© <span id="year"></span> Erasight Lab. All rights reserved.</span>
+    <span>[Address line] · [Company registration]</span>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

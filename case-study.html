@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Case study · Erasight Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" type="image/png" sizes="64x64" href="images/favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="index.html"><img src="images/logo-horizontal.png" alt="Erasight Lab" style="height:34px;width:auto;display:block"></a>
+    <ul>
+      <li><a href="pilots.html">Pilots</a></li>
+      <li><a href="how-it-works.html">How it works</a></li>
+      <li><a href="case-study.html">Case study</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <a class="btn" href="contact.html">Start a pilot</a>
+  </div>
+</header>
+
+<main>
+
+  <section class="pilot-hero">
+    <div class="wrap">
+      <p class="crumbs"><a href="index.html">Home</a> / Case study</p>
+      <span class="eyebrow">Featured pilot</span>
+      <h1>Cùng Đi: a companion-booking pilot with trust and safety built in</h1>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="case">
+        <div>
+          <p>Companion bookings need trust. Members must be verified, contact details must stay on the platform until a booking is confirmed, and anyone in danger needs a fast route to help.</p>
+          <p>The pilot tests those controls end to end: ID and student-card verification with admin review, booking rules that prevent overlaps and unapproved members, chat that masks phone numbers and links, and an SOS button that alerts staff at once.</p>
+          <p class="muted">Partner: [to confirm]</p>
+          <p><a class="more-link" href="pilots/cung-di.html">Full pilot details →</a></p>
+        </div>
+        <dl>
+          <div><dt>Problem</dt><dd>Trusted, safe bookings between customers and verified companions</dd></div>
+          <div><dt>Approach</dt><dd>Next.js web app, Fastify and Prisma API with Socket.IO chat, Postgres, deployed with Docker</dd></div>
+          <div><dt>Decision</dt><dd>[Scaled, adjusted, or stopped, to confirm]</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap cta-band">
+      <div>
+        <h2>Have a similar problem?</h2>
+        <p class="muted" style="margin:6px 0 0">Tell us the problem and we will scope a pilot with you.</p>
+      </div>
+      <a class="btn" href="contact.html">Start a pilot</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span style="display:flex;align-items:center;gap:10px"><img src="images/logo-symbol.png" alt="" aria-hidden="true" style="height:24px;width:auto">© <span id="year"></span> Erasight Lab. All rights reserved.</span>
+    <span>[Address line] · [Company registration]</span>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
